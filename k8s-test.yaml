@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: aks-test-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: aks-test-app
+  template:
+    metadata:
+      labels:
+        app: aks-test-app
+    spec:
+      containers:
+      - name: aks-test-app
+        image: <IMAGE_PLACEHOLDER>
+        ports:
+        - containerPort: 5000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: aks-test-app-service
+spec:
+  type: LoadBalancer
+  selector:
+    app: aks-test-app
+  ports:
+  - port: 80
+    targetPort: 5000
